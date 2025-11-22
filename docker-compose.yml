@@ -1,0 +1,107 @@
+# version: "3.8"
+services:
+  sql-identity:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-identity
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql-identity-data:/var/opt/mssql
+    networks:
+      - soundapp-network
+    restart: always    
+  sql-music:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-music
+    environment:
+      SA_PASSWORD: "YourStrong!Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1434:1433"  
+    volumes:
+      - sql-music-data:/var/opt/mssql
+    networks:
+      - soundapp-network
+    restart: always
+  redis:
+     image: redis
+     container_name: redis-server
+     ports:
+       - "6379:6379"   
+     networks:
+      - soundapp-network
+  apigateway:
+    build:
+      context: .
+      dockerfile: ApiGatewayService/Dockerfile
+    ports:
+      - "7004:8080"
+    depends_on:
+      - identityservice
+      - musicservice
+      - favoritesservice
+    environment:
+      - ASPNETCORE_URLS=http://+:8080 
+    volumes:
+      - profile-images:/app/profile-images 
+    networks:
+      - soundapp-network
+  identityservice:
+    build:
+      context: .
+      dockerfile: IdentityServices.API/Dockerfile
+    ports:
+     - "10601:80"   
+    environment:
+     - ASPNETCORE_URLS=http://0.0.0.0:80
+    volumes:
+      - profile-images:/app/profile-images
+    depends_on:
+      - sql-identity
+    networks:
+      - soundapp-network
+  musicservice:
+    build:
+      context: .
+      dockerfile: MusicService/Dockerfile
+    ports:
+     - "10602:8080"
+    depends_on:
+      - sql-music
+    networks:
+      - soundapp-network
+  favoritesservice:
+    build:
+      context: .
+      dockerfile: FavoritesService/Dockerfile
+    ports:
+     - "10603:8081"
+    depends_on:
+      - redis
+    networks:
+      - soundapp-network
+  uiapp:
+    build:
+        context: ../../../Desktop/musicapp
+        dockerfile: Dockerfile
+    container_name: soundapp-uiapp
+    ports:
+      - "3000:80"
+    env_file:
+      - ../../../Desktop/musicapp/.env
+    networks:
+      - soundapp-network
+
+volumes:
+  profile-images: 
+    driver: local
+  sql-music-data:     
+    driver: local
+  sql-identity-data:  
+    driver: local
+networks:
+  soundapp-network:
+    driver: bridge

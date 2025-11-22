@@ -1,0 +1,212 @@
+{
+  "Routes": [
+    {////
+      "DownstreamPathTemplate": "/api/Auth/signup",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "identityservice",
+          "Port": 10601
+        }
+      ],
+      "UpstreamPathTemplate": "/Register/SignUp",
+      "UpstreamHttpMethod": [ "POST" ]
+    },
+    {//////
+      "DownstreamPathTemplate": "/api/Auth/signin",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "identityservice",
+          "Port": 10601
+        }
+      ],
+      "UpstreamPathTemplate": "/Register/SignIn",
+      "UpstreamHttpMethod": [ "POST" ]
+    },
+    {///////////
+      "DownstreamPathTemplate": "/api/Auth/currentUser",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "identityservice",
+          "Port": 10601
+        }
+      ],
+      "UpstreamPathTemplate": "/Auth/CurrentUser",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Artist/currentArtist",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/currentArtist",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Artist",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/BecomeArtist",
+      "UpstreamHttpMethod": [ "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Music/createSong",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/CreateMusic",
+      "UpstreamHttpMethod": [ "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Music/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/DeleteSong/{id}",
+      "UpstreamHttpMethod": [ "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Music/getRecentSongs",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/RecentSongs",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    { //music
+      "DownstreamPathTemplate": "/api/Music",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/test",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    { //music
+      "DownstreamPathTemplate": "/api/Music/getLikedDetails",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/likedPostDetails",
+      "UpstreamHttpMethod": [ "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Music/likePost/{songId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/LikePost/{songId}",
+      "UpstreamHttpMethod": [ "POST" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Music/unlikePost/{songId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/UnlikePost/{songId}",
+      "UpstreamHttpMethod": [ "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Music/details/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/details/{id}",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Music/getUserMusic",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "musicservice",
+          "Port": 10602
+        }
+      ],
+      "UpstreamPathTemplate": "/Music/getUserMusic",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+
+    { //favoritesservice
+      "DownstreamPathTemplate": "/api/Favorites/favorite/{songId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "favoritesservice",
+          "Port": 10603
+        }
+      ],
+      "UpstreamPathTemplate": "/Favorite/likePost/{songId}",
+      "UpstreamHttpMethod": [ "POST" ]
+    },
+    { //favoritesservice
+      "DownstreamPathTemplate": "/api/Favorites/liked",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "favoritesservice",
+          "Port": 10603
+        }
+      ],
+      "UpstreamPathTemplate": "/Favorite/likedPosts",
+      "UpstreamHttpMethod": [ "GET" ]
+    },
+    { //favoritesservice
+      "DownstreamPathTemplate": "/api/Favorites/removeFavorite/{songId}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "favoritesservice",
+          "Port": 10603
+        }
+      ],
+      "UpstreamPathTemplate": "/Favorite/RemoveFavorite/{songId}",
+      "UpstreamHttpMethod": [ "DELETE" ]
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:7004"
+  }
+}
